@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Compact date input */
+input[type="date"].compact {
+  height: 36px;              /* shorter overall height */
+  font-size: 0.875rem;       /* Tailwind's text-sm */
+  padding: 0 8px;            /* tighter padding */
+  line-height: 1.1;          /* keep the text tight */
+}
+
+/* Chrome/Safari (WebKit) – shrink internal padding & icon */
+input[type="date"].compact::-webkit-datetime-edit { padding: 0; }
+input[type="date"].compact::-webkit-calendar-picker-indicator {
+  width: 16px;
+  height: 16px;
+}
+
+/* Firefox – keeps height consistent */
+input[type="date"].compact::-moz-focus-inner { border: 0; padding: 0; }
+
+/* Compact native date input across browsers */
+input[type="date"].compact {
+  height: 36px;
+  font-size: 0.875rem; /* text-sm */
+  padding: 0 8px;
+  line-height: 1.1;
+}
+input[type="date"].compact::-webkit-datetime-edit { padding: 0; }
+input[type="date"].compact::-webkit-calendar-picker-indicator { width: 16px; height: 16px; }
+input[type="date"].compact::-moz-focus-inner { border: 0; padding: 0; }
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
